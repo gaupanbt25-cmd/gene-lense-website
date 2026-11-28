@@ -1,0 +1,491 @@
+:root {
+  --bg: #f5f0e7;
+  --green: #304d3c;
+  --green-light: #526f5b;
+  --text: #31463a;
+  --muted: #8b9588;
+  --border: #dce4d5;
+  --card: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+#app {
+  width: 100%;
+  min-height: 100vh;
+}
+
+.genelens {
+  width: min(1120px, 94%);
+  margin: auto;
+  padding: 35px 0;
+}
+
+/* HEADER */
+
+.header {
+  padding: 0 0 50px;
+  border-bottom: 1px solid var(--border);
+}
+
+.header h1 {
+  font-size: 44px;
+  font-weight: 750;
+  color: var(--green);
+  margin: 0 0 32px;
+}
+
+.header h2 {
+  font-size: 27px;
+  color: var(--green);
+  margin-bottom: 16px;
+}
+
+.header p,
+.section > p,
+.hint {
+  color: var(--muted);
+}
+
+/* MAIN SECTION */
+
+.section {
+  padding-top: 50px;
+}
+
+.section h2 {
+  font-size: 28px;
+  margin: 35px 0 14px;
+  color: var(--green);
+}
+
+/* FILE UPLOAD */
+
+.upload-box {
+  margin: 20px 0 35px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px;
+}
+
+.upload-box label {
+  display: block;
+  margin-bottom: 12px;
+}
+
+.upload-box input {
+  width: 100%;
+  padding: 25px;
+  background: #292825;
+  color: white;
+  border-radius: 10px;
+}
+
+/* SEQUENCE INPUT */
+
+textarea {
+  width: 100%;
+  min-height: 180px;
+  padding: 16px;
+  font-family: monospace;
+  font-size: 15px;
+  border-radius: 12px;
+  border: 1px solid #7d8376;
+  background: white;
+  color: #304d3c;
+  resize: vertical;
+}
+
+.hint {
+  margin: 12px 0 22px;
+}
+
+/* BUTTONS */
+
+button {
+  width: 100%;
+  padding: 16px;
+  border: none;
+  border-radius: 10px;
+  background: var(--green-light);
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  margin: 10px 0;
+  transition: 0.2s;
+}
+
+button:hover {
+  background: var(--green);
+}
+
+/* SUCCESS & ERROR */
+
+.success {
+  margin: 16px 0 30px;
+  padding: 20px;
+  background: #0b3829;
+  color: #d9eee1;
+  border-radius: 10px;
+}
+
+.error {
+  padding: 15px;
+  margin: 15px 0;
+  background: #ffe5e5;
+  color: #a30000;
+  border-radius: 10px;
+}
+
+/* RESULT CARDS */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin: 20px 0 35px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 25px 20px;
+  min-height: 120px;
+}
+
+.card p {
+  font-size: 14px;
+  margin-bottom: 12px;
+  color: var(--muted);
+}
+
+.card h3 {
+  font-size: 30px;
+  font-weight: 400;
+  margin: 0;
+  color: var(--green);
+}
+
+/* COMPOSITION CHART */
+
+.chart {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  margin: 20px 0 35px;
+}
+
+.bar-row {
+  display: grid;
+  grid-template-columns: 30px 1fr 100px;
+  align-items: center;
+  gap: 15px;
+  margin: 18px 0;
+}
+
+.bar-bg {
+  background: #e8ece4;
+  height: 20px;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  background: #8fa991;
+  border-radius: 20px;
+}
+
+/* ANALYSIS TABS */
+
+.tabs {
+  display: flex;
+  gap: 10px;
+  border-bottom: 2px solid #b3b3b3;
+  margin: 20px 0;
+}
+
+.tabs button {
+  width: auto;
+  background: transparent;
+  color: var(--green);
+  padding: 12px 10px;
+  margin: 0;
+  border-radius: 0;
+}
+
+.tabs button:hover {
+  background: transparent;
+}
+
+.tabs button.active {
+  border-bottom: 3px solid #e56c87;
+}
+
+/* SEQUENCE OUTPUT */
+
+.sequence-output {
+  padding: 25px;
+  background: #242424;
+  color: white;
+  font-family: monospace;
+  font-size: 16px;
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+  margin-bottom: 30px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 800px) {
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .header h1 {
+    font-size: 34px;
+  }
+
+  .header h2 {
+    font-size: 23px;
+  }
+
+  .section h2 {
+    font-size: 23px;
+  }
+
+  .tabs {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 500px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .genelens {
+    width: 92%;
+  }
+
+  .bar-row {
+    grid-template-columns: 25px 1fr 75px;
+    gap: 8px;
+  }
+}
+/* GeneLens original layout adjustments */
+
+.genelens {
+  width: min(860px, 90%);
+  margin: 0 auto;
+  padding: 45px 0;
+}
+
+.header {
+  padding-bottom: 35px;
+  border-bottom: 1px solid #dce4d5;
+}
+
+.header h1 {
+  font-size: 48px;
+  letter-spacing: -1px;
+  margin-bottom: 35px;
+}
+
+.header h2 {
+  font-size: 28px;
+  font-weight: 600;
+  margin-top: 0;
+}
+
+.section {
+  padding-top: 35px;
+}
+
+.section h2 {
+  font-weight: 600;
+  letter-spacing: -0.4px;
+  margin-top: 42px;
+  margin-bottom: 18px;
+}
+
+.upload-box {
+  padding: 12px;
+  border-radius: 12px;
+}
+
+textarea {
+  min-height: 240px;
+  line-height: 1.7;
+}
+
+.card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 14px rgba(48, 77, 60, 0.08);
+}
+
+.sequence-output {
+  line-height: 1.8;
+  letter-spacing: 0.5px;
+}
+
+@media (max-width: 768px) {
+  .genelens {
+    width: 92%;
+    padding: 25px 0;
+  }
+
+  .header h1 {
+    font-size: 36px;
+  }
+}
+/* Analyze button */
+#analyze {
+  background-color: #506b58;
+  color: #24392c;
+  border-radius: 10px;
+  padding: 14px;
+  font-weight: 500;
+  margin-top: 20px;
+}
+
+#analyze:hover {
+  background-color: #3e5946;
+  color: #ffffff;
+}
+
+/* Result section spacing */
+#results {
+  margin-top: 35px;
+}
+
+/* Analysis headings */
+#results h2 {
+  color: #304d3c;
+  font-size: 28px;
+  margin-top: 45px;
+  margin-bottom: 20px;
+}
+
+/* Result cards */
+#results .card {
+  background: #ffffff;
+  border: 1px solid #dce4d5;
+  border-radius: 12px;
+  padding: 22px;
+}
+
+/* Composition graph */
+#results .chart {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 25px;
+}
+
+/* Download report button */
+#downloadReport {
+  background: #526f5b;
+  color: #ffffff;
+  border-radius: 10px;
+  padding: 16px;
+}
+
+/* Tabs */
+#results .tabs button {
+  color: #304d3c;
+  font-size: 15px;
+}
+
+#results .tabs button.active {
+  color: #304d3c;
+  border-bottom: 3px solid #e56c87;
+}
+.footer {
+  text-align: center;
+  padding: 30px 15px;
+  margin-top: 60px;
+  border-top: 1px solid #dce4d5;
+  color: #8b9588;
+  font-size: 14px;
+  line-height: 2;
+  letter-spacing: 0.3px;
+}
+
+.footer p {
+  margin: 8px 0;
+}
+
+.orf-controls {
+  background: white;
+  border: 1px solid #dce4d5;
+  border-radius: 12px;
+  padding: 20px;
+  margin: 20px 0;
+}
+
+.orf-controls label {
+  display: block;
+  margin-bottom: 12px;
+  color: #304d3c;
+}
+
+.orf-controls input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #dce4d5;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  font-size: 16px;
+}
+
+.orf-card {
+  background: white;
+  border: 1px solid #dce4d5;
+  border-radius: 12px;
+  padding: 25px;
+  margin: 20px 0;
+}
+
+.orf-card h3 {
+  color: #304d3c;
+  margin-top: 0;
+}
+
+.orf-card h4 {
+  color: #526f5b;
+  margin-top: 25px;
+}
+
+.orf-info {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.orf-info p {
+  background: #f5f0e7;
+  padding: 12px;
+  border-radius: 8px;
+  margin: 0;
+}
+
+@media (max-width: 600px) {
+  .orf-info {
+    grid-template-columns: 1fr;
+  }
+}
