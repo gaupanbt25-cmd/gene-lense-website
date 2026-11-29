@@ -716,3 +716,103 @@ textarea:focus {
     animation: none;
   }
 }
+/* ==================================
+   GENELENS MOLECULAR DECORATIONS
+   ================================== */
+
+/* Molecular atmosphere */
+body {
+  background-color: #edf7f9;
+}
+
+/* DNA nucleotide background details */
+.genelens {
+  background-image:
+    radial-gradient(circle at 8% 25%, rgba(83, 181, 201, 0.12) 0 5px, transparent 6px),
+    radial-gradient(circle at 12% 29%, rgba(83, 181, 201, 0.10) 0 3px, transparent 4px),
+    radial-gradient(circle at 90% 70%, rgba(83, 181, 201, 0.12) 0 5px, transparent 6px),
+    radial-gradient(circle at 85% 76%, rgba(83, 181, 201, 0.10) 0 3px, transparent 4px);
+}
+
+/* Molecular decoration inside main section */
+.section {
+  overflow: hidden;
+}
+
+/* DNA / molecular floating label */
+.section::before {
+  content: "A  T  G  C";
+  position: absolute;
+  right: 25px;
+  top: 20px;
+  font-family: monospace;
+  font-weight: 700;
+  letter-spacing: 10px;
+  font-size: 18px;
+  color: #78b9c8;
+  opacity: 0.16;
+  pointer-events: none;
+}
+
+/* Floating molecule circles */
+.section::after {
+  content: "";
+  position: absolute;
+  right: -40px;
+  bottom: 80px;
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+
+  background:
+    radial-gradient(circle at 30% 30%, #9fd5df 0 7px, transparent 8px),
+    radial-gradient(circle at 70% 25%, #b8e1e7 0 6px, transparent 7px),
+    radial-gradient(circle at 50% 60%, #a4d4df 0 8px, transparent 9px),
+    radial-gradient(circle at 80% 70%, #c3e6ea 0 5px, transparent 6px),
+    radial-gradient(circle at 20% 80%, #b8e1e7 0 6px, transparent 7px);
+
+  opacity: 0.18;
+  pointer-events: none;
+  animation: moleculeFloat 12s ease-in-out infinite;
+}
+
+/* Molecule movement */
+@keyframes moleculeFloat {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(-18px) rotate(8deg);
+  }
+}
+
+/* Keep actual content above decorations */
+.section > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* Clean mobile appearance */
+@media (max-width: 768px) {
+  .section::before {
+    font-size: 13px;
+    letter-spacing: 5px;
+    right: 12px;
+    top: 15px;
+  }
+
+  .section::after {
+    width: 110px;
+    height: 110px;
+    right: -30px;
+    bottom: 40px;
+  }
+}
+
+/* Disable movement for users who prefer less animation */
+@media (prefers-reduced-motion: reduce) {
+  .section::after {
+    animation: none;
+  }
+}
