@@ -1,4 +1,3 @@
-
 import './style.css'
 
 const app = document.querySelector<HTMLDivElement>('#app')!
@@ -28,6 +27,28 @@ app.innerHTML = `
       <div id="results"></div>
     </section>
 
+    <!-- RNA TRANSCRIPTION TOOL -->
+    <section class="rna-tool">
+      <div class="rna-heading">
+        <span class="tool-number">02 — RNA TOOL</span>
+        <h2>🧬 DNA → RNA Transcription</h2>
+        <p>Convert a DNA sequence into its RNA equivalent.</p>
+      </div>
+
+      <label for="rnaInput">DNA SEQUENCE</label>
+
+      <textarea
+        id="rnaInput"
+        placeholder="Paste DNA sequence here (ATGC)..."
+      ></textarea>
+
+      <p class="hint">Accepted nucleotide characters: A, T, G and C</p>
+
+      <button id="transcribeBtn">🧬 Transcribe DNA to RNA</button>
+
+      <div id="rnaResults"></div>
+    </section>
+
     <footer class="footer">
       <p>🧬 GeneLens | DNA Sequence Analysis Toolkit</p>
       <p>Designed &amp; Developed by Gaurav Panchal</p>
@@ -40,6 +61,11 @@ const sequenceInput = document.querySelector<HTMLTextAreaElement>('#sequence')!
 const fileInput = document.querySelector<HTMLInputElement>('#fileInput')!
 const analyzeButton = document.querySelector<HTMLButtonElement>('#analyze')!
 const results = document.querySelector<HTMLDivElement>('#results')!
+
+// RNA Tool Elements
+const rnaInput = document.querySelector<HTMLTextAreaElement>('#rnaInput')!
+const transcribeBtn = document.querySelector<HTMLButtonElement>('#transcribeBtn')!
+const rnaResults = document.querySelector<HTMLDivElement>('#rnaResults')!
 
 // FASTA Upload
 fileInput.addEventListener('change', async () => {
@@ -243,13 +269,110 @@ ${orfReport}
     })
 })
 
-// Format sequence
+// ============================================
+// RNA TRANSCRIPTION TOOL
+// ============================================
+
+transcribeBtn.addEventListener('click', () => {
+  const dna = rnaInput.value
+    .replace(/\s/g, '')
+    .toUpperCase()
+
+  if (!dna) {
+    rnaResults.innerHTML = `
+      <div class="error">Please enter a DNA sequence.</div>
+    `
+    return
+  }
+
+  if (!/^[ATGC]+$/.test(dna)) {
+    rnaResults.innerHTML = `
+      <div class="error">
+        Invalid DNA sequence! Only A, T, G and C are accepted.
+      </div>
+    `
+    return
+  }
+
+  // DNA to RNA transcription: T is replaced by U
+  const rna = dna.replace(/T/g, 'U')
+
+  rnaResults.innerHTML = `
+    <div class="rna-result-card">
+
+      <div class="rna-result-header">
+        <h3>RNA Sequence</h3>
+        <span class="success-label">TRANSCRIBED</span>
+      </div>
+
+      <div class="rna-sequence">${formatSequence(rna)}</div>
+
+      <div class="rna-stats">
+        <div>
+          <span>RNA Length</span>
+          <strong>${rna.length} nucleotides</strong>
+        </div>
+
+        <div>
+          <span>Conversion</span>
+          <strong>T → U</strong>
+        </div>
+      </div>
+
+      <div class="rna-actions">
+        <button id="copyRNA">📋 Copy RNA</button>
+        <button id="downloadRNA">⬇️ Download RNA</button>
+      </div>
+    </div>
+  `
+
+  // Copy RNA sequence
+  document.querySelector<HTMLButtonElement>('#copyRNA')!
+    .addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(rna)
+
+        const button = document.querySelector<HTMLButtonElement>('#copyRNA')!
+        button.textContent = '✅ Copied!'
+      } catch {
+        rnaResults.insertAdjacentHTML(
+          'beforeend',
+          '<div class="error">Unable to copy. Please copy the sequence manually.</div>'
+        )
+      }
+    })
+
+  // Download RNA sequence
+  document.querySelector<HTMLButtonElement>('#downloadRNA')!
+    .addEventListener('click', () => {
+      const blob = new Blob([rna], {
+        type: 'text/plain'
+      })
+
+      const link = document.createElement('a')
+      const url = URL.createObjectURL(blob)
+
+      link.href = url
+      link.download = 'GeneLens_RNA_Sequence.txt'
+      link.click()
+
+      URL.revokeObjectURL(url)
+    })
+})
+
+// ============================================
+// FORMAT SEQUENCE
+// ============================================
+
 function formatSequence(sequence: string): string {
   const chunks = sequence.match(/.{1,60}/g) || []
   return chunks.join('\n')
 }
 
-// Composition bars
+// ============================================
+// COMPOSITION BARS
+// ============================================
+
 function baseBar(base: string, count: number, total: number) {
   const percentage = (count / total * 100).toFixed(1)
 
@@ -264,7 +387,10 @@ function baseBar(base: string, count: number, total: number) {
   `
 }
 
-// Reverse complement
+// ============================================
+// REVERSE COMPLEMENT
+// ============================================
+
 function reverseComplement(sequence: string): string {
   const complementMap: Record<string, string> = {
     A: 'T',
@@ -280,7 +406,10 @@ function reverseComplement(sequence: string): string {
     .join('')
 }
 
-// Codon table
+// ============================================
+// CODON TABLE
+// ============================================
+
 const codons: Record<string, string> = {
   TTT:'F', TTC:'F',
   TTA:'L', TTG:'L',
@@ -307,7 +436,10 @@ const codons: Record<string, string> = {
   TAA:'*', TAG:'*', TGA:'*'
 }
 
-// Translate DNA
+// ============================================
+// DNA TRANSLATION
+// ============================================
+
 function translate(sequence: string): string {
   let protein = ''
 
@@ -319,7 +451,10 @@ function translate(sequence: string): string {
   return protein
 }
 
-// ORF type
+// ============================================
+// ORF TYPE
+// ============================================
+
 interface ORF {
   id: number
   strand: string
@@ -330,10 +465,12 @@ interface ORF {
   protein: string
 }
 
-// Find ORFs on one strand
+// ============================================
+// SCAN ORFs ON ONE STRAND
+// ============================================
+
 function scanStrand(sequence: string, strand: string): ORF[] {
   const found: ORF[] = []
-
 
   for (let frame = 0; frame < 3; frame++) {
     let startIndex = -1
@@ -373,7 +510,10 @@ function scanStrand(sequence: string, strand: string): ORF[] {
   return found
 }
 
-// Find ORFs in six reading frames
+// ============================================
+// FIND ORFs IN SIX READING FRAMES
+// ============================================
+
 function findORFs(sequence: string): ORF[] {
   const forwardORFs = scanStrand(sequence, '+')
   const reverseSequence = reverseComplement(sequence)
@@ -389,7 +529,10 @@ function findORFs(sequence: string): ORF[] {
   }))
 }
 
-// Display ORFs
+// ============================================
+// DISPLAY ORFs
+// ============================================
+
 function displayORFs(orfs: ORF[]) {
   const container = document.querySelector<HTMLDivElement>('#orfResults')
   if (!container) return
