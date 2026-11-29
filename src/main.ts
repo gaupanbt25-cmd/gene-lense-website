@@ -1,5 +1,5 @@
 import './style.css'
-
+import './bio-visuals'
 const app = document.querySelector<HTMLDivElement>('#app')!
 
 app.innerHTML = `
