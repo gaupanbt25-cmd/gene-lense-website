@@ -857,3 +857,34 @@ textarea {
   font-weight: 700;
   letter-spacing: -1px;
 }
+.bio-visuals-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.42;
+}
+
+.genelens {
+  position: relative;
+  background: transparent !important;
+}
+
+.genelens > * {
+  position: relative;
+  z-index: 2;
+}
+
+@media (max-width: 768px) {
+  .bio-visuals-canvas {
+    opacity: 0.22;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bio-visuals-canvas {
+    display: none;
+  }
+}
