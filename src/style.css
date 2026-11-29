@@ -1,116 +1,297 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+/* =========================================
+   GENELENS - BASE
+========================================= */
+
 :root {
-  --bg: #f5f0e7;
+  --bg: #f2f8f9;
   --green: #304d3c;
   --green-light: #526f5b;
   --text: #31463a;
-  --muted: #8b9588;
-  --border: #dce4d5;
-  --card: #ffffff;
+  --muted: #758c94;
+  --border: #d5e5e9;
+  --card: rgba(255, 255, 255, 0.85);
+  --cyan: #70bfd0;
+  --blue: #83aee8;
+  --teal: #6fc5b5;
 }
 
 * {
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: "Segoe UI", system-ui, sans-serif;
+  font-family: 'Space Grotesk', sans-serif;
 }
 
 #app {
   width: 100%;
   min-height: 100vh;
+  position: relative;
+}
+
+/* =========================================
+   3D BACKGROUND
+========================================= */
+
+.bio-visuals-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.4;
 }
 
 .genelens {
-  width: min(1120px, 94%);
-  margin: auto;
-  padding: 35px 0;
+  width: min(860px, 90%);
+  margin: 0 auto;
+  padding: 45px 0;
+  position: relative;
+  isolation: isolate;
+  background: transparent;
 }
 
-/* HEADER */
+.genelens::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(144, 210, 220, 0.22), transparent 35%),
+    radial-gradient(circle at 85% 75%, rgba(170, 220, 228, 0.22), transparent 40%),
+    linear-gradient(135deg, #eff8fa, #f9fcfd, #eaf5f7);
+}
+
+/* Subtle DNA pattern */
+.genelens::after {
+  content: "";
+  position: fixed;
+  inset: -20%;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.12;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='700' viewBox='0 0 700 700'%3E%3Cg fill='none' stroke='%237bbdcb' stroke-width='4' opacity='.65'%3E%3Cpath d='M80 0 C500 120 100 240 520 350 S100 570 520 700'/%3E%3Cpath d='M520 0 C100 120 500 240 80 350 S500 570 80 700'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 720px 720px;
+  animation: dnaBackgroundMove 45s linear infinite;
+}
+
+@keyframes dnaBackgroundMove {
+  from { background-position: 0 0; }
+  to { background-position: 0 720px; }
+}
+
+.genelens > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* =========================================
+   HEADER
+========================================= */
 
 .header {
-  padding: 0 0 50px;
+  position: relative;
+  padding: 0 0 35px;
   border-bottom: 1px solid var(--border);
 }
 
 .header h1 {
-  font-size: 44px;
-  font-weight: 750;
+  font-size: clamp(48px, 6vw, 68px);
+  font-weight: 700;
+  letter-spacing: -2.5px;
+  line-height: 1.05;
   color: var(--green);
-  margin: 0 0 32px;
+  margin: 0 0 35px;
 }
 
 .header h2 {
-  font-size: 27px;
+  font-size: clamp(28px, 3vw, 36px);
+  font-weight: 600;
+  letter-spacing: -1px;
   color: var(--green);
-  margin-bottom: 16px;
+  margin: 0 0 16px;
 }
 
-.header p,
-.section > p,
-.hint {
+.header p {
+  font-size: 17px;
+  line-height: 1.75;
   color: var(--muted);
 }
 
-/* MAIN SECTION */
+.header::after {
+  content: "🧬";
+  position: absolute;
+  right: 15px;
+  top: 10px;
+  font-size: 85px;
+  opacity: 0.10;
+  pointer-events: none;
+  animation: floatingDNA 7s ease-in-out infinite;
+}
+
+@keyframes floatingDNA {
+  0%, 100% { transform: translateY(0) rotate(-8deg); }
+  50% { transform: translateY(-14px) rotate(8deg); }
+}
+
+/* =========================================
+   MAIN ANALYZER SECTION
+========================================= */
 
 .section {
-  padding-top: 50px;
+  position: relative;
+  overflow: hidden;
+  padding: 35px;
+  margin-top: 35px;
+  background: rgba(255, 255, 255, 0.58);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 24px;
+  box-shadow: 0 12px 40px rgba(75, 140, 155, 0.08);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
 }
 
-.section h2 {
-  font-size: 28px;
-  margin: 35px 0 14px;
+.section > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* Decorative nucleotide label */
+.section::before {
+  content: "A  T  G  C";
+  position: absolute;
+  right: 25px;
+  top: 20px;
+  font-family: monospace;
+  font-weight: 700;
+  letter-spacing: 10px;
+  font-size: 18px;
+  color: #78b9c8;
+  opacity: 0.13;
+  pointer-events: none;
+}
+
+/* Molecule decoration */
+.section::after {
+  content: "";
+  position: absolute;
+  right: -40px;
+  bottom: 80px;
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 30%, #9fd5df 0 7px, transparent 8px),
+    radial-gradient(circle at 70% 25%, #b8e1e7 0 6px, transparent 7px),
+    radial-gradient(circle at 50% 60%, #a4d4df 0 8px, transparent 9px),
+    radial-gradient(circle at 80% 70%, #c3e6ea 0 5px, transparent 6px),
+    radial-gradient(circle at 20% 80%, #b8e1e7 0 6px, transparent 7px);
+  opacity: 0.12;
+  pointer-events: none;
+  animation: moleculeFloat 12s ease-in-out infinite;
+}
+
+@keyframes moleculeFloat {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-18px) rotate(8deg); }
+}
+
+.section h2,
+#results h2 {
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: -0.8px;
   color: var(--green);
+  margin: 42px 0 18px;
 }
 
-/* FILE UPLOAD */
+.section > p,
+.hint {
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.75;
+}
+
+/* =========================================
+   UPLOAD BOX
+========================================= */
 
 .upload-box {
   margin: 20px 0 35px;
-  background: white;
-  border: 1px solid var(--border);
-  border-radius: 14px;
   padding: 16px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(130, 190, 205, 0.35);
+  border-radius: 14px;
+  box-shadow: 0 6px 20px rgba(65, 120, 140, 0.06);
+  transition: 0.3s ease;
+}
+
+.upload-box:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(65, 120, 140, 0.10);
 }
 
 .upload-box label {
   display: block;
   margin-bottom: 12px;
+  font-weight: 500;
 }
 
 .upload-box input {
   width: 100%;
-  padding: 25px;
-  background: #292825;
-  color: white;
+  padding: 18px;
+  background: #eef7f9;
+  color: var(--text);
+  border: 1px dashed #9dc8d2;
   border-radius: 10px;
 }
 
-/* SEQUENCE INPUT */
+/* =========================================
+   TEXTAREA / SEQUENCE INPUT
+========================================= */
 
 textarea {
   width: 100%;
-  min-height: 180px;
+  min-height: 240px;
   padding: 16px;
   font-family: monospace;
   font-size: 15px;
+  line-height: 1.7;
   border-radius: 12px;
-  border: 1px solid #7d8376;
-  background: white;
-  color: #304d3c;
+  border: 1px solid #b9d6dd;
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--green);
   resize: vertical;
+  box-shadow: inset 0 2px 6px rgba(60, 120, 140, 0.04);
+  transition: border 0.25s, box-shadow 0.25s;
+}
+
+textarea:focus {
+  outline: none;
+  border-color: #79b8c6;
+  box-shadow: 0 0 0 4px rgba(121, 184, 198, 0.15);
 }
 
 .hint {
   margin: 12px 0 22px;
 }
 
-/* BUTTONS */
+/* =========================================
+   BUTTONS
+========================================= */
 
 button {
   width: 100%;
@@ -119,23 +300,42 @@ button {
   border-radius: 10px;
   background: var(--green-light);
   color: white;
+  font-family: inherit;
   font-size: 16px;
+  font-weight: 500;
   cursor: pointer;
   margin: 10px 0;
-  transition: 0.2s;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
 
 button:hover {
   background: var(--green);
+  transform: translateY(-2px);
 }
 
-/* SUCCESS & ERROR */
+#analyze,
+#downloadReport {
+  background: #526f5b;
+  color: #fff;
+  box-shadow: 0 5px 15px rgba(48, 77, 60, 0.12);
+}
+
+#analyze:hover,
+#downloadReport:hover {
+  background: #3e5946;
+  box-shadow: 0 8px 20px rgba(48, 77, 60, 0.18);
+}
+
+/* =========================================
+   SUCCESS / ERROR
+========================================= */
 
 .success {
   margin: 16px 0 30px;
   padding: 20px;
-  background: #0b3829;
-  color: #d9eee1;
+  background: #e2f5ef;
+  color: #24654c;
+  border: 1px solid #b6e3d2;
   border-radius: 10px;
 }
 
@@ -147,7 +347,13 @@ button:hover {
   border-radius: 10px;
 }
 
-/* RESULT CARDS */
+/* =========================================
+   RESULT CARDS
+========================================= */
+
+#results {
+  margin-top: 35px;
+}
 
 .cards {
   display: grid;
@@ -157,33 +363,45 @@ button:hover {
 }
 
 .card {
-  background: var(--card);
+  background: rgba(255, 255, 255, 0.82);
   border: 1px solid var(--border);
   border-radius: 15px;
-  padding: 25px 20px;
+  padding: 22px;
   min-height: 120px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(75, 140, 155, 0.12);
 }
 
 .card p {
   font-size: 14px;
-  margin-bottom: 12px;
+  margin: 0 0 12px;
   color: var(--muted);
 }
 
 .card h3 {
-  font-size: 30px;
-  font-weight: 400;
+  font-size: 36px;
+  font-weight: 700;
+  letter-spacing: -1px;
   margin: 0;
   color: var(--green);
 }
 
-/* COMPOSITION CHART */
+/* =========================================
+   COMPOSITION CHART
+========================================= */
 
 .chart {
-  background: white;
+  background: rgba(255, 255, 255, 0.82);
   padding: 25px;
   border-radius: 12px;
   margin: 20px 0 35px;
+  backdrop-filter: blur(10px);
 }
 
 .bar-row {
@@ -207,7 +425,9 @@ button:hover {
   border-radius: 20px;
 }
 
-/* ANALYSIS TABS */
+/* =========================================
+   ANALYSIS TABS
+========================================= */
 
 .tabs {
   display: flex;
@@ -227,26 +447,239 @@ button:hover {
 
 .tabs button:hover {
   background: transparent;
+  transform: none;
 }
 
 .tabs button.active {
+  color: var(--green);
   border-bottom: 3px solid #e56c87;
 }
 
-/* SEQUENCE OUTPUT */
+/* =========================================
+   SEQUENCE OUTPUT
+========================================= */
 
 .sequence-output {
   padding: 25px;
-  background: #242424;
+  background: #243c47;
   color: white;
   font-family: monospace;
   font-size: 16px;
+  line-height: 1.8;
+  letter-spacing: 0.5px;
   border-radius: 10px;
   overflow-wrap: anywhere;
+  white-space: pre-wrap;
   margin-bottom: 30px;
 }
 
-/* RESPONSIVE */
+/* =========================================
+   ORF FINDER
+========================================= */
+
+.orf-controls,
+.orf-card {
+  background: rgba(255, 255, 255, 0.84);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  margin: 20px 0;
+  backdrop-filter: blur(10px);
+}
+
+.orf-controls label {
+  display: block;
+  margin-bottom: 12px;
+  color: var(--green);
+}
+
+.orf-controls input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-bottom: 15px;
+  font-size: 16px;
+  font-family: inherit;
+}
+
+.orf-card {
+  padding: 25px;
+}
+
+.orf-card h3 {
+  color: var(--green);
+  margin-top: 0;
+}
+
+.orf-card h4 {
+  color: var(--green-light);
+  margin-top: 25px;
+}
+
+.orf-info {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.orf-info p {
+  background: #edf7f9;
+  padding: 12px;
+  border-radius: 8px;
+  margin: 0;
+}
+
+/* =========================================
+   RNA TOOL
+========================================= */
+
+.rna-tool {
+  position: relative;
+  margin-top: 45px;
+  padding: 35px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(150, 205, 215, 0.4);
+  border-radius: 24px;
+  box-shadow: 0 12px 40px rgba(75, 140, 155, 0.08);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.rna-heading {
+  margin-bottom: 25px;
+}
+
+.tool-number {
+  display: inline-block;
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: #6a9eae;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.rna-heading h2 {
+  color: var(--green);
+  font-size: 30px;
+  margin: 0 0 12px;
+}
+
+.rna-heading p {
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.rna-tool label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  margin-bottom: 12px;
+  color: var(--green);
+}
+
+.rna-tool textarea {
+  min-height: 160px;
+}
+
+.rna-result-card {
+  background: rgba(239, 248, 250, 0.9);
+  border: 1px solid #d5e7ec;
+  border-radius: 16px;
+  padding: 22px;
+  margin-top: 25px;
+}
+
+.rna-result-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.rna-result-header h3 {
+  margin: 0;
+  color: var(--green);
+}
+
+.success-label {
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: #2d8b6a;
+  background: #dcf4e9;
+  padding: 7px 10px;
+  border-radius: 20px;
+}
+
+.rna-sequence {
+  padding: 20px;
+  margin: 20px 0;
+  border-radius: 10px;
+  background: #243c47;
+  color: #e6f9fc;
+  font-family: monospace;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.rna-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  margin: 20px 0;
+}
+
+.rna-stats div {
+  background: white;
+  border: 1px solid #d5e7ec;
+  border-radius: 10px;
+  padding: 15px;
+}
+
+.rna-stats span {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.rna-stats strong {
+  color: var(--green);
+}
+
+.rna-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.rna-actions button {
+  flex: 1;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.footer {
+  text-align: center;
+  padding: 30px 15px;
+  margin-top: 60px;
+  border-top: 1px solid var(--border);
+  color: #8b9588;
+  font-size: 14px;
+  line-height: 2;
+  letter-spacing: 0.3px;
+}
+
+.footer p {
+  margin: 8px 0;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
 
 @media (max-width: 800px) {
   .cards {
@@ -254,19 +687,76 @@ button:hover {
   }
 
   .header h1 {
-    font-size: 34px;
+    font-size: 40px;
   }
 
   .header h2 {
-    font-size: 23px;
+    font-size: 25px;
   }
 
-  .section h2 {
-    font-size: 23px;
+  .section h2,
+  #results h2 {
+    font-size: 25px;
+  }
+}
+
+@media (max-width: 768px) {
+  .genelens {
+    width: 92%;
+    padding: 25px 0;
   }
 
-  .tabs {
-    flex-wrap: wrap;
+  .section,
+  .rna-tool {
+    padding: 22px;
+    border-radius: 18px;
+  }
+
+  .header h1 {
+    font-size: 36px;
+  }
+
+  .header::after {
+    font-size: 55px;
+    right: 5px;
+    top: 5px;
+  }
+
+  .bio-visuals-canvas {
+    opacity: 0.22;
+  }
+
+  .genelens::after {
+    opacity: 0.08;
+    background-size: 450px 450px;
+  }
+
+  .section::before {
+    font-size: 13px;
+    letter-spacing: 5px;
+    right: 12px;
+    top: 15px;
+  }
+
+  .section::after {
+    width: 110px;
+    height: 110px;
+    right: -30px;
+    bottom: 40px;
+  }
+
+  .rna-heading h2 {
+    font-size: 25px;
+  }
+}
+
+@media (max-width: 600px) {
+  .orf-info {
+    grid-template-columns: 1fr;
+  }
+
+  .rna-actions {
+    flex-direction: column;
   }
 }
 
@@ -283,608 +773,514 @@ button:hover {
     grid-template-columns: 25px 1fr 75px;
     gap: 8px;
   }
-}
-/* GeneLens original layout adjustments */
 
-.genelens {
-  width: min(860px, 90%);
-  margin: 0 auto;
-  padding: 45px 0;
-}
-
-.header {
-  padding-bottom: 35px;
-  border-bottom: 1px solid #dce4d5;
-}
-
-.header h1 {
-  font-size: 48px;
-  letter-spacing: -1px;
-  margin-bottom: 35px;
-}
-
-.header h2 {
-  font-size: 28px;
-  font-weight: 600;
-  margin-top: 0;
-}
-
-.section {
-  padding-top: 35px;
-}
-
-.section h2 {
-  font-weight: 600;
-  letter-spacing: -0.4px;
-  margin-top: 42px;
-  margin-bottom: 18px;
-}
-
-.upload-box {
-  padding: 12px;
-  border-radius: 12px;
-}
-
-textarea {
-  min-height: 240px;
-  line-height: 1.7;
-}
-
-.card {
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 14px rgba(48, 77, 60, 0.08);
-}
-
-.sequence-output {
-  line-height: 1.8;
-  letter-spacing: 0.5px;
-}
-
-@media (max-width: 768px) {
-  .genelens {
-    width: 92%;
-    padding: 25px 0;
+  .section,
+  .rna-tool {
+    padding: 18px;
   }
 
-  .header h1 {
-    font-size: 36px;
-  }
-}
-/* Analyze button */
-#analyze {
-  background-color: #506b58;
-  color: #24392c;
-  border-radius: 10px;
-  padding: 14px;
-  font-weight: 500;
-  margin-top: 20px;
-}
-
-#analyze:hover {
-  background-color: #3e5946;
-  color: #ffffff;
-}
-
-/* Result section spacing */
-#results {
-  margin-top: 35px;
-}
-
-/* Analysis headings */
-#results h2 {
-  color: #304d3c;
-  font-size: 28px;
-  margin-top: 45px;
-  margin-bottom: 20px;
-}
-
-/* Result cards */
-#results .card {
-  background: #ffffff;
-  border: 1px solid #dce4d5;
-  border-radius: 12px;
-  padding: 22px;
-}
-
-/* Composition graph */
-#results .chart {
-  background: #ffffff;
-  border-radius: 12px;
-  padding: 25px;
-}
-
-/* Download report button */
-#downloadReport {
-  background: #526f5b;
-  color: #ffffff;
-  border-radius: 10px;
-  padding: 16px;
-}
-
-/* Tabs */
-#results .tabs button {
-  color: #304d3c;
-  font-size: 15px;
-}
-
-#results .tabs button.active {
-  color: #304d3c;
-  border-bottom: 3px solid #e56c87;
-}
-.footer {
-  text-align: center;
-  padding: 30px 15px;
-  margin-top: 60px;
-  border-top: 1px solid #dce4d5;
-  color: #8b9588;
-  font-size: 14px;
-  line-height: 2;
-  letter-spacing: 0.3px;
-}
-
-.footer p {
-  margin: 8px 0;
-}
-
-.orf-controls {
-  background: white;
-  border: 1px solid #dce4d5;
-  border-radius: 12px;
-  padding: 20px;
-  margin: 20px 0;
-}
-
-.orf-controls label {
-  display: block;
-  margin-bottom: 12px;
-  color: #304d3c;
-}
-
-.orf-controls input {
-  width: 100%;
-  padding: 12px;
-  border: 1px solid #dce4d5;
-  border-radius: 8px;
-  margin-bottom: 15px;
-  font-size: 16px;
-}
-
-.orf-card {
-  background: white;
-  border: 1px solid #dce4d5;
-  border-radius: 12px;
-  padding: 25px;
-  margin: 20px 0;
-}
-
-.orf-card h3 {
-  color: #304d3c;
-  margin-top: 0;
-}
-
-.orf-card h4 {
-  color: #526f5b;
-  margin-top: 25px;
-}
-
-.orf-info {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
-}
-
-.orf-info p {
-  background: #f5f0e7;
-  padding: 12px;
-  border-radius: 8px;
-  margin: 0;
-}
-
-@media (max-width: 600px) {
-  .orf-info {
+  .rna-stats {
     grid-template-columns: 1fr;
   }
 }
-/* ===== GENELENS DNA BACKGROUND ===== */
 
-.genelens {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  background: #f2f8f9;
-}
-
-.genelens::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-
-  background:
-    radial-gradient(circle at 15% 20%, rgba(144, 210, 220, 0.25), transparent 35%),
-    radial-gradient(circle at 85% 75%, rgba(170, 220, 228, 0.25), transparent 40%),
-    linear-gradient(135deg, #eff8fa, #f9fcfd, #eaf5f7);
-}
-
-/* DNA visual layer */
-.genelens::after {
-  content: "";
-  position: fixed;
-  inset: -20%;
-  z-index: -1;
-  pointer-events: none;
-
-  opacity: 0.32;
-
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='700' viewBox='0 0 700 700'%3E%3Cg fill='none' stroke='%237bbdcb' stroke-width='4' opacity='.65'%3E%3Cpath d='M80 0 C500 120 100 240 520 350 S100 570 520 700'/%3E%3Cpath d='M520 0 C100 120 500 240 80 350 S500 570 80 700'/%3E%3C/g%3E%3Cg stroke='%2398d0db' stroke-width='3' opacity='.4'%3E%3Cpath d='M160 42 L440 105 M200 90 L400 150 M240 140 L360 200 M300 190 L320 250 M340 240 L280 300 M380 290 L240 350 M420 340 L200 400 M460 390 L160 450 M500 440 L120 500 M540 490 L80 550 M580 540 L40 600'/%3E%3C/g%3E%3C/svg%3E");
-
-  background-repeat: repeat;
-  background-size: 720px 720px;
-
-  animation: dnaBackgroundMove 45s linear infinite;
-}
-
-/* Slow DNA movement */
-@keyframes dnaBackgroundMove {
-  from {
-    background-position: 0 0;
-  }
-
-  to {
-    background-position: 0 720px;
-  }
-}
-
-/* Keep content above the background */
-.genelens > * {
-  position: relative;
-  z-index: 1;
-}
-
-/* Soft glass effect for sections */
-.section,
-.card {
-  backdrop-filter: blur(8px);
-}
-
-/* Mobile optimization */
-@media (max-width: 768px) {
-  .genelens::after {
-    opacity: 0.18;
-    background-size: 450px 450px;
-  }
-}
-
-/* Accessibility: reduce animation */
-@media (prefers-reduced-motion: reduce) {
-  .genelens::after {
-    animation: none;
-  }
-}
 /* =========================================
-   GENELENS BIOLOGICAL VISUAL ENHANCEMENT
-   ========================================= */
+   ACCESSIBILITY
+========================================= */
 
-.genelens {
-  position: relative;
+@media (prefers-reduced-motion: reduce) {
+  .genelens::after,
+  .header::after,
+  .section::after {
+    animation: none;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  .bio-visuals-canvas {
+    display: none;
+  }
+}
+/* ==========================================
+   GENELENS PAGE NAVIGATION
+========================================== */
+
+.main-navigation {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 28px;
 }
 
-/* Glass-style main analyzer */
-.section {
-  position: relative;
-  background: rgba(255, 255, 255, 0.58);
-  border: 1px solid rgba(255, 255, 255, 0.65);
-  border-radius: 24px;
-  padding: 35px;
-  box-shadow: 0 12px 40px rgba(75, 140, 155, 0.08);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+.nav-btn {
+  padding: 12px 22px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  color: #b8c4d8;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.25s ease;
 }
 
-/* Header refinement */
-.header {
-  position: relative;
-}
-
-.header h1 {
-  letter-spacing: -1.5px;
-}
-
-.header h2 {
-  letter-spacing: -0.5px;
-}
-
-/* Floating biological DNA decoration */
-.header::after {
-  content: "🧬";
-  position: absolute;
-  right: 15px;
-  top: 10px;
-  font-size: 85px;
-  opacity: 0.12;
-  pointer-events: none;
-  animation: floatingDNA 7s ease-in-out infinite;
-}
-
-/* Upload box */
-.upload-box {
-  background: rgba(255, 255, 255, 0.78);
-  border: 1px solid rgba(130, 190, 205, 0.35);
-  box-shadow: 0 6px 20px rgba(65, 120, 140, 0.06);
-  transition: 0.3s ease;
-}
-
-.upload-box:hover {
+.nav-btn:hover {
+  background: rgba(90, 120, 255, 0.12);
+  border-color: #647cff;
   transform: translateY(-2px);
-  box-shadow: 0 10px 25px rgba(65, 120, 140, 0.10);
 }
 
-/* Sequence input */
-textarea {
-  background: rgba(255, 255, 255, 0.95);
-  border: 1px solid #b9d6dd;
-  box-shadow: inset 0 2px 6px rgba(60, 120, 140, 0.04);
-  transition: border 0.25s, box-shadow 0.25s;
+.nav-btn.active {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  border-color: transparent;
+  box-shadow: 0 5px 20px rgba(102, 126, 234, 0.25);
 }
 
-textarea:focus {
+/* ==========================================
+   RNA PAGE
+========================================== */
+
+.rna-page-container {
+  width: 100%;
+  min-height: 100vh;
+  padding: 40px 20px;
+}
+
+.rna-page-header {
+  max-width: 1000px;
+  margin: 0 auto 35px;
+  text-align: center;
+}
+
+.rna-page-header h1 {
+  font-size: clamp(32px, 5vw, 52px);
+  margin-top: 35px;
+  margin-bottom: 15px;
+}
+
+.rna-page-header p {
+  opacity: 0.75;
+  font-size: 16px;
+}
+
+/* BACK BUTTON */
+
+.rna-back-btn {
+  display: block;
+  margin: 0 auto;
+  padding: 11px 20px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  color: inherit;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.rna-back-btn:hover {
+  transform: translateY(-2px);
+  border-color: #667eea;
+  background: rgba(102, 126, 234, 0.12);
+}
+
+/* RNA CARD */
+
+.rna-card {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 30px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.025);
+  backdrop-filter: blur(10px);
+}
+
+.rna-card h2 {
+  margin-bottom: 20px;
+}
+
+/* DNA INPUT */
+
+#rna-dna-input {
+  width: 100%;
+  min-height: 200px;
+  resize: vertical;
+  padding: 18px;
+  border-radius: 12px;
   outline: none;
-  border-color: #79b8c6;
-  box-shadow: 0 0 0 4px rgba(121, 184, 198, 0.15);
-}
-
-/* Biological result cards */
-#results .card {
-  background: rgba(255, 255, 255, 0.82);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
-
-#results .card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 28px rgba(75, 140, 155, 0.12);
-}
-
-/* Composition chart */
-#results .chart {
-  background: rgba(255, 255, 255, 0.82);
-  backdrop-filter: blur(10px);
-}
-
-/* ORF panels */
-.orf-controls,
-.orf-card {
-  background: rgba(255, 255, 255, 0.84);
-  backdrop-filter: blur(10px);
-}
-
-/* Floating animation */
-@keyframes floatingDNA {
-  0%, 100% {
-    transform: translateY(0) rotate(-8deg);
-  }
-
-  50% {
-    transform: translateY(-14px) rotate(8deg);
-  }
-}
-
-/* Background molecule accents */
-.genelens {
-  background-image:
-    radial-gradient(circle at 8% 35%, rgba(120, 190, 210, 0.10) 0 3px, transparent 4px),
-    radial-gradient(circle at 92% 18%, rgba(120, 190, 210, 0.12) 0 4px, transparent 5px),
-    radial-gradient(circle at 85% 80%, rgba(120, 190, 210, 0.10) 0 3px, transparent 4px);
-}
-
-/* Buttons */
-#analyze,
-#downloadReport {
-  box-shadow: 0 5px 15px rgba(48, 77, 60, 0.12);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
-}
-
-#analyze:hover,
-#downloadReport:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(48, 77, 60, 0.18);
-}
-
-/* Responsive adjustments */
-@media (max-width: 768px) {
-  .section {
-    padding: 22px;
-    border-radius: 18px;
-  }
-
-  .header::after {
-    font-size: 55px;
-    right: 5px;
-    top: 5px;
-  }
-}
-
-/* Respect reduced motion */
-@media (prefers-reduced-motion: reduce) {
-  .header::after {
-    animation: none;
-  }
-}
-/* ==================================
-   GENELENS MOLECULAR DECORATIONS
-   ================================== */
-
-/* Molecular atmosphere */
-body {
-  background-color: #edf7f9;
-}
-
-/* DNA nucleotide background details */
-.genelens {
-  background-image:
-    radial-gradient(circle at 8% 25%, rgba(83, 181, 201, 0.12) 0 5px, transparent 6px),
-    radial-gradient(circle at 12% 29%, rgba(83, 181, 201, 0.10) 0 3px, transparent 4px),
-    radial-gradient(circle at 90% 70%, rgba(83, 181, 201, 0.12) 0 5px, transparent 6px),
-    radial-gradient(circle at 85% 76%, rgba(83, 181, 201, 0.10) 0 3px, transparent 4px);
-}
-
-/* Molecular decoration inside main section */
-.section {
-  overflow: hidden;
-}
-
-/* DNA / molecular floating label */
-.section::before {
-  content: "A  T  G  C";
-  position: absolute;
-  right: 25px;
-  top: 20px;
   font-family: monospace;
-  font-weight: 700;
-  letter-spacing: 10px;
-  font-size: 18px;
-  color: #78b9c8;
-  opacity: 0.16;
-  pointer-events: none;
+  font-size: 15px;
+  line-height: 1.8;
+  box-sizing: border-box;
+  transition: 0.2s ease;
 }
 
-/* Floating molecule circles */
-.section::after {
-  content: "";
-  position: absolute;
-  right: -40px;
-  bottom: 80px;
-  width: 170px;
-  height: 170px;
-  border-radius: 50%;
-
-  background:
-    radial-gradient(circle at 30% 30%, #9fd5df 0 7px, transparent 8px),
-    radial-gradient(circle at 70% 25%, #b8e1e7 0 6px, transparent 7px),
-    radial-gradient(circle at 50% 60%, #a4d4df 0 8px, transparent 9px),
-    radial-gradient(circle at 80% 70%, #c3e6ea 0 5px, transparent 6px),
-    radial-gradient(circle at 20% 80%, #b8e1e7 0 6px, transparent 7px);
-
-  opacity: 0.18;
-  pointer-events: none;
-  animation: moleculeFloat 12s ease-in-out infinite;
+#rna-dna-input:focus {
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.12);
 }
 
-/* Molecule movement */
-@keyframes moleculeFloat {
-  0%, 100% {
-    transform: translateY(0px) rotate(0deg);
+.rna-hint {
+  margin: 12px 0 20px;
+  font-size: 13px;
+  opacity: 0.7;
+}
+
+/* TRANSCRIBE BUTTON */
+
+#transcribe-btn {
+  width: 100%;
+  padding: 15px;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+#transcribe-btn:hover {
+  transform: translateY(-2px);
+}
+
+/* RNA OUTPUT */
+
+#rna-result-container {
+  margin-top: 35px;
+}
+
+.rna-sequence-output {
+  padding: 22px;
+  border-radius: 14px;
+  background: rgba(102, 126, 234, 0.08);
+  border: 1px solid rgba(102, 126, 234, 0.25);
+  font-family: monospace;
+  font-size: 15px;
+  line-height: 1.8;
+  word-break: break-all;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  min-height: 60px;
+}
+
+/* RNA ACTION BUTTONS */
+
+.rna-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.rna-actions button {
+  flex: 1;
+  min-width: 150px;
+  padding: 12px 18px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.rna-actions button:hover {
+  transform: translateY(-2px);
+}
+
+/* FOOTER */
+
+.rna-footer {
+  text-align: center;
+  margin-top: 60px;
+  padding: 25px 15px;
+  opacity: 0.7;
+  font-size: 13px;
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 600px) {
+  .main-navigation {
+    gap: 8px;
   }
 
-  50% {
-    transform: translateY(-18px) rotate(8deg);
+  .nav-btn {
+    padding: 10px 14px;
+    font-size: 12px;
+  }
+
+  .rna-page-container {
+    padding: 25px 12px;
+  }
+
+  .rna-card {
+    padding: 18px;
+  }
+
+  .rna-actions {
+    flex-direction: column;
+  }
+
+  .rna-actions button {
+    width: 100%;
   }
 }
 
-/* Keep actual content above decorations */
-.section > * {
-  position: relative;
-  z-index: 2;
+/* ==========================================
+   GENELENS — SPACE GROTESK TYPOGRAPHY
+========================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+/* GLOBAL FONT */
+
+* {
+  font-family: 'Space Grotesk', sans-serif !important;
 }
 
-/* Clean mobile appearance */
-@media (max-width: 768px) {
-  .section::before {
-    font-size: 13px;
-    letter-spacing: 5px;
-    right: 12px;
-    top: 15px;
-  }
+/* BODY */
 
-  .section::after {
-    width: 110px;
-    height: 110px;
-    right: -30px;
-    bottom: 40px;
-  }
-}
-
-/* Disable movement for users who prefer less animation */
-@media (prefers-reduced-motion: reduce) {
-  .section::after {
-    animation: none;
-  }
-}
-/* GENELENS PREMIUM TYPOGRAPHY */
-
-body,
-button,
-input,
-textarea {
+body {
   font-family: 'Space Grotesk', sans-serif;
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: -0.015em;
 }
+
+/* MAIN HEADINGS */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.2;
+}
+
+/* MAIN BRAND TITLE */
 
 .header h1 {
-  font-size: clamp(48px, 6vw, 68px);
+  font-size: clamp(42px, 7vw, 76px);
   font-weight: 700;
-  letter-spacing: -2.5px;
+  letter-spacing: -0.065em;
   line-height: 1.05;
 }
 
+/* HEADER SUBTITLE */
+
 .header h2 {
-  font-size: clamp(28px, 3vw, 36px);
-  font-weight: 600;
-  letter-spacing: -1px;
+  font-size: clamp(20px, 3vw, 32px);
+  font-weight: 500;
+  letter-spacing: -0.04em;
 }
 
-.header p,
-.section > p,
-.hint {
-  font-size: 17px;
-  line-height: 1.75;
-}
+/* SECTION HEADINGS */
 
 .section h2,
-#results h2 {
-  font-size: 30px;
+.rna-card h2 {
+  font-size: 26px;
   font-weight: 600;
-  letter-spacing: -0.8px;
+  letter-spacing: -0.045em;
 }
+
+/* PARAGRAPHS */
+
+p {
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.7;
+}
+
+/* BUTTONS */
+
+button {
+  font-family: 'Space Grotesk', sans-serif !important;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+/* NAVIGATION */
+
+.nav-btn {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+/* INPUTS */
+
+input,
+textarea,
+select {
+  font-family: 'Space Grotesk', sans-serif !important;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+
+/* STATISTICS */
 
 .card h3 {
-  font-size: 36px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 30px;
   font-weight: 700;
-  letter-spacing: -1px;
-}
-.bio-visuals-canvas {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 1;
-  opacity: 0.42;
+  letter-spacing: -0.05em;
 }
 
-.genelens {
-  position: relative;
-  background: transparent !important;
+/* LABELS */
+
+label {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
 }
 
-.genelens > * {
-  position: relative;
-  z-index: 2;
+/* DNA / RNA SEQUENCES */
+
+.sequence-output,
+.rna-sequence-output,
+#sequence,
+#rna-dna-input {
+  font-family: 'Space Grotesk', sans-serif !important;
+  letter-spacing: 0.04em;
+  line-height: 1.9;
 }
 
-@media (max-width: 768px) {
-  .bio-visuals-canvas {
-    opacity: 0.22;
+/* ORF HEADINGS */
+
+.orf-card h3,
+.orf-card h4 {
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+
+/* FOOTER */
+
+.footer,
+.rna-footer {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+/* SMALL SCREENS */
+
+@media (max-width: 600px) {
+  .header h1 {
+    font-size: 44px;
+  }
+
+  .section h2,
+  .rna-card h2 {
+    font-size: 22px;
+  }
+
+  .card h3 {
+    font-size: 26px;
+  }
+
+  p {
+    font-size: 14px;
   }
 }
+/* ==========================================
+   GENELENS UI POLISH
+========================================== */
 
-@media (prefers-reduced-motion: reduce) {
-  .bio-visuals-canvas {
-    display: none;
+:root {
+  --font-main: 'Space Grotesk', sans-serif;
+}
+
+/* CONSISTENT SPACING */
+
+.section {
+  margin-top: 32px;
+}
+
+.section h2 {
+  margin-bottom: 18px;
+}
+
+.card {
+  padding: 24px;
+  border-radius: 18px;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+}
+
+/* BUTTONS */
+
+button {
+  border-radius: 12px;
+  transition: all 0.2s ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+/* INPUT FOCUS */
+
+textarea:focus,
+input:focus {
+  outline: none;
+  transition: box-shadow 0.2s ease;
+}
+
+/* SECTION TEXT */
+
+.section > p {
+  opacity: 0.72;
+  max-width: 700px;
+}
+
+/* RESULT HEADINGS */
+
+#results h2 {
+  margin-top: 36px;
+  margin-bottom: 18px;
+}
+
+/* NAVIGATION */
+
+.main-navigation {
+  margin: 30px auto 10px;
+}
+
+/* SEQUENCE OUTPUT */
+
+.sequence-output {
+  border-radius: 14px;
+  padding: 20px;
+  overflow-wrap: anywhere;
+}
+
+/* MOBILE POLISH */
+
+@media (max-width: 600px) {
+  .card {
+    padding: 18px;
+  }
+
+  .section {
+    margin-top: 20px;
+  }
+
+  .main-navigation {
+    margin-top: 22px;
   }
 }
