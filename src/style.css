@@ -816,3 +816,44 @@ body {
     animation: none;
   }
 }
+/* GENELENS PREMIUM TYPOGRAPHY */
+
+body,
+button,
+input,
+textarea {
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.header h1 {
+  font-size: clamp(48px, 6vw, 68px);
+  font-weight: 700;
+  letter-spacing: -2.5px;
+  line-height: 1.05;
+}
+
+.header h2 {
+  font-size: clamp(28px, 3vw, 36px);
+  font-weight: 600;
+  letter-spacing: -1px;
+}
+
+.header p,
+.section > p,
+.hint {
+  font-size: 17px;
+  line-height: 1.75;
+}
+
+.section h2,
+#results h2 {
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: -0.8px;
+}
+
+.card h3 {
+  font-size: 36px;
+  font-weight: 700;
+  letter-spacing: -1px;
+}
