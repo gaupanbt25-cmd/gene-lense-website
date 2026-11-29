@@ -1,4 +1,4 @@
-
+import { renderRNAPage, setupRNAEvents } from './rna-page';
 import './style.css';
 import { renderRNAPage, setupRNAEvents } from './rna-page';
 
